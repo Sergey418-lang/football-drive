@@ -106,12 +106,25 @@ function makeBid(step) {
 }
 
 function sell(winner) {
-    const p = lots[lotIdx];
-    if (winner === "user") { uMoney -= bid; (!uMain.some(x => x.pos === p.pos) ? uMain : uBench).push({ ...p, boughtFor: bid }); }
-    else { bMoney -= bid; (!bMain.some(x => x.pos === p.pos) ? bMain : bBench).push({ ...p, boughtFor: bid }); }
+    const p = { ...lots[lotIdx], boughtFor: bid };
+    const main = winner === "user" ? uMain : bMain;
+    const bench = winner === "user" ? uBench : bBench;
+    if (winner === "user") uMoney -= bid; else bMoney -= bid;
+
+    const existingIdx = main.findIndex(x => x.pos === p.pos);
+    if (existingIdx === -1) {
+        // Позиция в основе свободна — ставим сразу в старт!
+        main.push(p);
+    } else if (p.power > main[existingIdx].power) {
+        // Новичок сильнее по рейтингу! Старый игрок уходит на скамейку, а новый встает в основу!
+        bench.push(main[existingIdx]);
+        main[existingIdx] = p;
+    } else {
+        // Новичок слабее или равен по силе — садится на скамейку запасных
+        bench.push(p);
+    }
     lotIdx++; updateUI(); startLot();
 }
-
 function updateUI() {
     $("user-money").textContent = `${uMoney} млн €`; $("bot-money").textContent = `${bMoney} млн €`;
     const uL = $("user-roster-list"), bL = $("bot-roster-list"); uL.innerHTML = ""; bL.innerHTML = "";
