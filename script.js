@@ -78,7 +78,7 @@ function updateBidDisplay(uCan = true, startP = 4, mode = "") {
     else if (leader === "user") { el.textContent = "Лидирует: Твоя ставка! (Бот думает...)"; el.style.color = "#2ecc71"; }
     else { el.textContent = "Лидирует: Ставка Бота! Перебьешь?"; el.style.color = "#e74c3c"; }
 
-    const res = Math.max(0, 5 - uMain.length - (!toBench ? 1 : 0)) * 2;
+      const res = 0;
     $("btn-bid-2").disabled = thinking || !uCan || (uMoney - (leader === "none" ? bid : bid + 2) < res);
     $("btn-bid-5").disabled = thinking || !uCan || (uMoney - (leader === "none" ? bid + 3 : bid + 5) < res);
     $("btn-pass").disabled = thinking;
