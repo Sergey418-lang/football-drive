@@ -1,0 +1,633 @@
+/* Базовые настройки для всей страницы */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Фон со стадионом ВЭБ Арена */
+body {
+    position: relative;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #09121c; /* Запасной темный фон, если фото еще грузится */
+    overflow-x: hidden;
+}
+
+/* Слой с фотографией стадиона, сделанный ярче и сочнее */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(5, 10, 18, 0.35), rgba(5, 10, 18, 0.55)), url('stadium.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Делаем картинку чуть ярче и насыщеннее по цветам */
+    filter: brightness(1.1) saturate(1.25);
+    z-index: -1;
+}
+
+/* Главный контейнер по центру экрана */
+.screen-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Темная подложка под шапкой, чтобы заголовок не сливался со стадионом */
+.hero-header {
+    text-align: center;
+    margin-bottom: 35px;
+    background: rgba(10, 15, 22, 0.78);
+    backdrop-filter: blur(10px);
+    padding: 25px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(46, 204, 113, 0.25);
+    border: 1px solid #2ecc71;
+    color: #2ecc71;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hero-header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+.subtitle {
+    color: #e2e8f0;
+    font-size: 17px;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* Сетка для двух карточек рядом друг с другом */
+.modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* Плотные темные плашки для карточек, чтобы текст отлично читался */
+.mode-card {
+    background: rgba(10, 15, 22, 0.86);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+}
+
+/* Эффект при наведении мышки на карточку */
+.mode-card:hover {
+    transform: translateY(-8px);
+    background: rgba(14, 21, 31, 0.94);
+    border-color: #2ecc71;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.card-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2ecc71;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+.mode-card h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.mode-card p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 28px;
+}
+
+/* Кнопки внутри карточек */
+.play-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: #2ecc71;
+    color: #091d10;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.mode-card:hover .play-btn {
+    background: #27ae60;
+    color: #ffffff;
+}
+
+.var-btn {
+    background: #f1c40f;
+    color: #1a1a1a;
+}
+
+.mode-card:hover .var-btn {
+    background: #d4ac0d;
+    color: #ffffff;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 768px) {
+    .modes-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-header h1 {
+        font-size: 32px;
+    }
+}
+/* --- СТИЛИ ДЛЯ ЭКРАНА АУКЦИОНА --- */
+.hidden {
+    display: none !important;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.back-btn {
+    background: rgba(10, 15, 22, 0.85);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    border-color: #2ecc71;
+    color: #2ecc71;
+}
+
+.lot-counter {
+    background: rgba(10, 15, 22, 0.85);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #f1c40f;
+    border: 1px solid rgba(241, 196, 15, 0.4);
+}
+
+.budgets-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.budget-box {
+    flex: 1;
+    background: rgba(10, 15, 22, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.user-budget { border-color: rgba(46, 204, 113, 0.5); }
+.bot-budget { border-color: rgba(231, 76, 60, 0.5); }
+
+.budget-box span { font-size: 13px; color: #cbd5e1; }
+.budget-box strong { font-size: 24px; color: #ffffff; margin: 4px 0; }
+.budget-box small { font-size: 12px; color: #2ecc71; font-weight: 600; }
+.bot-budget small { color: #e74c3c; }
+
+.vs-badge {
+    font-weight: 900;
+    font-size: 20px;
+    background: #f1c40f;
+    color: #111;
+    padding: 10px 14px;
+    border-radius: 50%;
+}
+
+.auction-card {
+    background: rgba(10, 15, 22, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+}
+
+.player-pos-badge {
+    display: inline-block;
+    background: #2ecc71;
+    color: #091d10;
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.auction-card h2 {
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+
+.player-club {
+    color: #94a3b8;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto 22px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 10px 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.stat-item strong { color: #f1c40f; font-size: 16px; }
+
+.bid-status-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.current-bid-label { font-size: 13px; color: #94a3b8; }
+.current-bid-amount { font-size: 34px; font-weight: 900; color: #2ecc71; margin: 4px 0; }
+.bid-leader { font-size: 15px; font-weight: 700; color: #f1c40f; }
+
+.auction-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.bid-btn, .pass-btn {
+    flex: 1;
+    max-width: 180px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bid-btn { background: #2ecc71; color: #091d10; }
+.bid-btn:hover:not(:disabled) { background: #27ae60; color: #fff; }
+.bid-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pass-btn { background: #e74c3c; color: #fff; }
+.pass-btn:hover:not(:disabled) { background: #c0392b; }
+
+.rosters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.roster-box {
+    background: rgba(10, 15, 22, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.roster-box h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.roster-box ul { list-style: none; }
+.roster-box li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.result-panel {
+    background: rgba(10, 15, 22, 0.94);
+    border: 2px solid #f1c40f;
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.match-sim-box {
+    font-size: 26px;
+    font-weight: 800;
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid #2ecc71;
+    padding: 15px;
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.analysis-card {
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.strong-side { border-left: 4px solid #2ecc71; }
+.weak-side { border-left: 4px solid #e74c3c; }
+.analysis-card h3 { margin-bottom: 8px; font-size: 17px; }
+.analysis-card p { font-size: 14px; line-height: 1.5; color: #e2e8f0; }
+
+@media (max-width: 768px) {
+    .rosters-grid, .analysis-grid, .stats-grid { grid-template-columns: 1fr; }
+    .auction-controls { flex-direction: column; align-items: center; }
+    .bid-btn, .pass-btn { max-width: 100%; width: 100%; }
+}
+/* --- КОМПАКТНАЯ 3-КОЛОНОЧНАЯ АРЕНА АУКЦИОНА БЕЗ ПРОКРУТКИ --- */
+.wide-screen { max-width: 1280px; }
+
+.budgets-compact {
+    display: flex; align-items: center; gap: 15px;
+    background: rgba(10, 15, 22, 0.9); padding: 10px 22px;
+    border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.18); font-size: 15px;
+}
+.u-b strong { color: #2ecc71; font-size: 18px; }
+.b-b strong { color: #e74c3c; font-size: 18px; }
+.vs-mini { background: #f1c40f; color: #111; font-weight: 900; padding: 3px 8px; border-radius: 8px; font-size: 12px; }
+
+.arena-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr 310px;
+    gap: 18px;
+    align-items: start;
+}
+
+.user-side { border-top: 3px solid #2ecc71; }
+.bot-side { border-top: 3px solid #e74c3c; }
+.arena-grid .auction-card { margin-bottom: 0; padding: 22px; }
+.arena-grid .roster-box { padding: 16px; }
+.arena-grid .roster-box li { font-size: 13px; padding: 7px 0; }
+.bench-divider {
+    margin-top: 8px; padding-top: 8px !important;
+    border-top: 1px dashed rgba(241, 196, 15, 0.45) !important;
+}
+
+@media (max-width: 1024px) {
+    .arena-grid { grid-template-columns: 1fr; }
+}
+/* --- ТАКТИЧЕСКОЕ ПОЛЕ В ИТОГАХ АУКЦИОНА --- */
+.pitch-wrapper {
+    display: grid; grid-template-columns: 160px 1fr 160px; gap: 15px;
+    align-items: center; margin-bottom: 22px;
+}
+.side-bench {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px; padding: 12px; font-size: 13px; text-align: left;
+}
+.side-bench h4 { margin-bottom: 8px; color: #f1c40f; font-size: 13px; }
+.bench-chip {
+    background: rgba(0, 0, 0, 0.45); padding: 6px 8px; border-radius: 8px;
+    margin-bottom: 6px; border-left: 3px solid #f1c40f;
+}
+
+.football-pitch {
+    position: relative; height: 290px; border-radius: 18px;
+    background: repeating-linear-gradient(90deg, #1b6935 0px, #1b6935 45px, #1f783d 45px, #1f783d 90px);
+    border: 3px solid rgba(255, 255, 255, 0.75); overflow: hidden;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+}
+.pitch-line-mid {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.6);
+}
+.pitch-circle {
+    position: absolute; left: 50%; top: 50%; width: 70px; height: 70px;
+    border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 50%; transform: translate(-50%, -50%);
+}
+.pitch-player {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; width: 105px; z-index: 2;
+}
+.player-dot {
+    width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 900; font-size: 12px; border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+.u-dot { background: #2ecc71; color: #091d10; }
+.b-dot { background: #e74c3c; color: #fff; }
+.player-tag {
+    margin-top: 4px; background: rgba(10, 15, 22, 0.88); padding: 2px 7px;
+    border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.player-subpos { font-size: 9px; color: #f1c40f; }
+
+@media (max-width: 900px) {
+    .pitch-wrapper { grid-template-columns: 1fr; }
+    .football-pitch { height: 260px; }
+}
+/* Второй фон (другой ракурс стадиона) для режима Аукциона */
+body.auction-bg::before {
+    background-image: linear-gradient(rgba(5, 10, 18, 0.4), rgba(5, 10, 18, 0.6)), url('stadium2.jpg');
+}
+/* --- ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ (ДЛЯ ЖЮРИ) --- */
+@media (max-width: 768px) {
+    body { padding: 10px; align-items: flex-start; }
+    .hero-header { padding: 18px 15px; margin-bottom: 18px; }
+    .hero-header h1 { font-size: 26px; }
+    .subtitle { font-size: 14px; }
+    .modes-grid { gap: 14px; }
+    .mode-card { padding: 20px; border-radius: 18px; }
+    .card-icon { font-size: 34px; margin-bottom: 8px; }
+    .mode-card h2 { font-size: 21px; }
+    .mode-card p { font-size: 13px; margin-bottom: 16px; }
+
+    /* Компактная шапка аукциона */
+    .top-bar { flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .back-btn, .lot-counter { padding: 7px 12px; font-size: 13px; }
+    .budgets-compact {
+        order: 3; width: 100%; justify-content: space-around;
+        padding: 8px 10px; font-size: 13px;
+    }
+    .u-b strong, .b-b strong { font-size: 15px; }
+
+    /* Карточка лота сверху, а оба состава рядом снизу в 2 колонки */
+    .arena-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .arena-grid .auction-card { grid-column: 1 / -1; order: 1; padding: 15px; }
+    .user-side { order: 2; }
+    .bot-side { order: 3; }
+
+    .auction-card h2 { font-size: 22px; }
+    .player-club { font-size: 13px; margin-bottom: 12px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .stat-item { padding: 7px 10px; font-size: 12px; }
+    .stat-item strong { font-size: 13px; }
+
+    .bid-status-box { padding: 10px; margin-bottom: 12px; }
+    .current-bid-amount { font-size: 24px; }
+    .bid-leader { font-size: 12px; }
+
+    /* Кнопки ставок в один ряд под палец */
+    .auction-controls { flex-direction: row; gap: 6px; }
+    .bid-btn, .pass-btn { padding: 12px 6px; font-size: 13px; border-radius: 10px; }
+
+    /* Компактные списки составов на телефоне */
+    .arena-grid .roster-box { padding: 10px; border-radius: 14px; }
+    .roster-box h3 { font-size: 13px; margin-bottom: 6px; padding-bottom: 5px; }
+    .arena-grid .roster-box li { font-size: 11px; padding: 5px 0; }
+
+    /* Финальный экран и тактическое поле на телефоне */
+    .result-panel { padding: 16px 12px; }
+    .match-sim-box { font-size: 18px; padding: 12px; margin: 12px 0; }
+    .pitch-wrapper { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .football-pitch { grid-column: 1 / -1; order: 1; height: 220px; }
+    .side-bench:first-child { order: 2; }
+    .side-bench:last-child { order: 3; }
+    .pitch-player { width: 70px; }
+    .player-dot { width: 26px; height: 26px; font-size: 10px; }
+    .player-tag { font-size: 9px; padding: 1px 4px; }
+    .player-subpos { font-size: 7px; }
+}
+/* --- СТИЛИ ДЛЯ ЭКРАНА СУДЬИ VAR (РЕЖИМ 2) --- */
+.var-live-badge {
+    background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #ff6b6b;
+    padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
+}
+
+.var-monitor-box {
+    background: rgba(10, 15, 22, 0.92); border: 2px solid rgba(241, 196, 15, 0.35);
+    border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+}
+
+.var-monitor-box h2 { font-size: 24px; margin-bottom: 6px; color: #f1c40f; }
+.var-desc { color: #cbd5e1; font-size: 15px; margin-bottom: 16px; }
+
+.canvas-wrapper {
+    position: relative; width: 100%; max-width: 760px; margin: 0 auto 14px;
+    border-radius: 16px; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.25);
+    background: #14532d;
+}
+
+#var-canvas { display: block; width: 100%; height: auto; }
+
+.cam-tag {
+    position: absolute; top: 10px; left: 12px; background: rgba(0, 0, 0, 0.72);
+    color: #2ecc71; font-size: 11px; font-weight: 800; padding: 4px 10px;
+    border-radius: 8px; border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.var-media-controls {
+    display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;
+}
+
+.media-btn {
+    background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+}
+.media-btn:hover, .media-btn.active { background: #f1c40f; color: #111; border-color: #f1c40f; }
+.cam-switch { border-color: #2ecc71; color: #2ecc71; }
+.cam-switch.active { background: #2ecc71; color: #091d10; }
+
+.var-options-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 680px; margin: 0 auto;
+}
+
+.var-opt-btn {
+    background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #fff; padding: 14px 12px; border-radius: 14px; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: 0.2s;
+}
+.var-opt-btn:hover:not(:disabled) { border-color: #f1c40f; background: rgba(241, 196, 15, 0.15); }
+.var-opt-btn.correct { background: rgba(46, 204, 113, 0.25); border-color: #2ecc71; color: #2ecc71; }
+.var-opt-btn.wrong { background: rgba(231, 76, 60, 0.25); border-color: #e74c3c; color: #ff6b6b; }
+
+.var-feedback {
+    margin-top: 18px; padding: 16px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 680px; margin-left: auto; margin-right: auto; text-align: left;
+}
+.verdict-head { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.var-feedback p { font-size: 14px; line-height: 1.5; color: #e2e8f0; }
+
+@media (max-width: 768px) {
+    .var-monitor-box { padding: 14px 10px; }
+    .var-monitor-box h2 { font-size: 18px; }
+    .var-desc { font-size: 13px; margin-bottom: 10px; }
+    .var-options-grid { grid-template-columns: 1fr; gap: 8px; }
+    .var-opt-btn { padding: 12px 10px; font-size: 13px; }
+    .media-btn { padding: 7px 11px; font-size: 12px; }
+}
+/* Третий фон (стадион для режима Судьи VAR) */
+body.var-bg::before {
+    background-image: linear-gradient(rgba(5, 10, 18, 0.4), rgba(5, 10, 18, 0.6)), url('stadium3.jpg');
+}

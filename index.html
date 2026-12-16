@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Футбольный Драйв — Игровой портал</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div id="main-menu" class="screen-container">
+        <header class="hero-header">
+            <div class="badge">РПЛ • СЕЗОН 2026/27</div>
+            <h1>ФУТБОЛЬНЫЙ ДРАЙВ ⚽</h1>
+                      <p class="subtitle">Выбери режим, собери топ-состав или проверь себя в роли главного арбитра матча!</p>
+        </header>
+
+        <div class="modes-grid">
+            <div class="mode-card" id="btn-start-auction">
+                <div class="card-icon">💰</div>
+                <div class="card-tag">РЕЖИМ 1 • 1 НА 1 С БОТОМ</div>
+                <h2>Аукцион звезд РПЛ</h2>
+                <p>У тебя есть <strong>100 млн €</strong>. Собери 5 игроков основы и 2 на скамейку запасных, торгуясь с ботом за звезд РПЛ!</p>
+                <button class="play-btn">Начать торги ➔</button>
+            </div>
+
+            <div class="mode-card" id="btn-start-var">
+                <div class="card-icon">📺</div>
+                <div class="card-tag">РЕЖИМ 2 • ОТСУДИ ФУТБОЛЬНЫЙ МАТЧ</div>
+                                <h2>Главный арбитр: Проверка VAR</h2>
+                <p>Смотри повторы сложных моментов с двух камер. Определяй офсайды, фолы и игру рукой. Получи свой честный рейтинг арбитра за матч!</p>
+                <button class="play-btn var-btn">Выйти на поле ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 1: АУКЦИОН РПЛ -->
+    <div id="auction-screen" class="screen-container wide-screen hidden">
+        <div class="top-bar">
+            <button id="btn-back-menu" class="back-btn">← В меню</button>
+            <div class="budgets-compact">
+                <span class="u-b">Твой бюджет: <strong id="user-money">100 млн €</strong></span>
+                <span class="vs-mini">VS</span>
+                <span class="b-b">Бот: <strong id="bot-money">100 млн €</strong></span>
+            </div>
+            <div class="lot-counter" id="lot-counter">Лот 1 из 14</div>
+        </div>
+
+        <div id="auction-arena" class="arena-grid">
+            <div class="roster-box user-side">
+                <h3>🟢 Твой состав</h3>
+                <ul id="user-roster-list"></ul>
+            </div>
+
+            <div id="auction-stage" class="auction-card">
+                <div class="player-pos-badge" id="player-pos">Позиция</div>
+                <h2 id="player-name">Имя Игрока</h2>
+                <div class="player-club" id="player-club">Клуб</div>
+
+                <div class="stats-grid">
+                    <div class="stat-item"><span id="label-stat-1">Параметр 1</span><strong id="val-stat-1">85</strong></div>
+                    <div class="stat-item"><span id="label-stat-2">Параметр 2</span><strong id="val-stat-2">85</strong></div>
+                    <div class="stat-item"><span id="label-stat-3">Параметр 3</span><strong id="val-stat-3">85</strong></div>
+                    <div class="stat-item"><span id="label-stat-4">Параметр 4</span><strong id="val-stat-4">85</strong></div>
+                </div>
+
+                <div class="bid-status-box">
+                    <div class="current-bid-amount" id="current-bid">4 млн €</div>
+                    <div class="bid-leader" id="bid-leader">Стартовая цена</div>
+                </div>
+
+                <div class="auction-controls">
+                    <button id="btn-bid-2" class="bid-btn">+2 млн €</button>
+                    <button id="btn-bid-5" class="bid-btn">+5 млн €</button>
+                    <button id="btn-pass" class="pass-btn">Пас</button>
+                </div>
+            </div>
+
+            <div class="roster-box bot-side">
+                <h3>🔴 Состав Бота</h3>
+                <ul id="bot-roster-list"></ul>
+            </div>
+        </div>
+
+        <div id="auction-result" class="result-panel hidden">
+            <h2>Стартовые составы и итоги матча 🏆</h2>
+            <div class="match-sim-box" id="match-sim-result">Счет матча...</div>
+
+            <div class="pitch-wrapper">
+                <div class="side-bench">
+                    <h4>🟢 Твой запас</h4>
+                    <div id="final-user-bench"></div>
+                </div>
+                <div class="football-pitch" id="tactical-pitch">
+                    <div class="pitch-line-mid"></div>
+                    <div class="pitch-circle"></div>
+                </div>
+                <div class="side-bench">
+                    <h4>🔴 Запас Бота</h4>
+                    <div id="final-bot-bench"></div>
+                </div>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="analysis-card strong-side">
+                    <h3>💪 Сильные стороны</h3>
+                    <p id="strong-text"></p>
+                </div>
+                <div class="analysis-card weak-side">
+                    <h3>⚠️ Слабые стороны</h3>
+                    <p id="weak-text"></p>
+                </div>
+            </div>
+            <button id="btn-restart-auction" class="play-btn">Сыграть еще раз ↻</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: ТЫ — СУДЬЯ VAR -->
+    <div id="var-screen" class="screen-container hidden">
+        <div class="top-bar">
+            <button id="btn-var-back" class="back-btn">← В меню</button>
+            <div class="var-live-badge">🔴 VAR LIVE • 10 ЭПИЗОДОВ</div>
+            <div class="lot-counter" id="var-counter">Эпизод 1 из 10</div>
+        </div>
+
+        <div id="var-stage" class="var-monitor-box">
+            <h2 id="var-title">Загрузка эпизода...</h2>
+            <p id="var-desc" class="var-desc">Описание момента</p>
+
+            <!-- Экран повтора с анимированными человечками -->
+            <div class="canvas-wrapper">
+                <canvas id="var-canvas" width="760" height="340"></canvas>
+                <div id="cam-indicator" class="cam-tag">🎥 КАМЕРА 1: ТВ-ПЛАН</div>
+            </div>
+
+            <!-- Панель управления камерой и скоростью -->
+            <div class="var-media-controls">
+                           <button id="btn-var-pause" class="media-btn">⏸ Пауза</button>
+                <button id="btn-var-slow" class="media-btn">🐌 Слоу-мо (0.5x)</button>
+                <button id="btn-var-cam" class="media-btn cam-switch">🎥 Камера 2 (VAR-зум)</button>
+            </div>
+
+            <!-- Кнопки судейских решений -->
+            <div id="var-options" class="var-options-grid"></div>
+
+            <!-- Объяснение правила после выбора -->
+            <div id="var-feedback" class="var-feedback hidden">
+                <div id="var-verdict-title" class="verdict-head"></div>
+                <p id="var-rule-text"></p>
+                <button id="btn-var-next" class="play-btn var-btn" style="margin-top:14px;">Следующий эпизод ➔</button>
+            </div>
+        </div>
+
+        <!-- Финальный рейтинг арбитра -->
+        <div id="var-result" class="result-panel hidden">
+            <h2>Матч окончен! Твой рейтинг судьи ⚖️</h2>
+            <div id="var-final-score" class="match-sim-box">9.0 / 10</div>
+            <p id="var-rank-text" style="font-size:17px; color:#e2e8f0; margin-bottom:22px;"></p>
+                        <button id="btn-var-home" class="play-btn var-btn">🏠 Выйти в главное меню</button>
+        </div>
+    </div>
+
+    <!-- Подключаем все скрипты -->
+    <script src="players.js"></script>
+    <script src="script.js"></script>
+    <script src="var.js"></script>
+</body>
+</html>
