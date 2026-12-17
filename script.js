@@ -89,8 +89,12 @@ $("btn-bid-5").onclick = () => makeBid(5);
 $("btn-pass").onclick = () => {
     if (thinking) return;
     const p = lots[lotIdx];
-    if (!bCanTake(p.pos) || bMoney < 2) { lotIdx++; return startLot(); }
-    if (leader === "none") bid = Math.min(bMoney, Math.max(4, p.startPrice));
+    const reqPrice = leader === "none" ? Math.max(4, p.startPrice) : bid;
+    if (!bCanTake(p.pos) || bMoney < reqPrice) {
+        lotIdx++;
+        return startLot();
+    }
+    bid = reqPrice;
     sell("bot");
 };
 
