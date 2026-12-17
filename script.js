@@ -197,11 +197,10 @@ function finishAuction() {
         if (uBench.length === 0) weak.push("Не хватило глубины состава — скамейка запасных пуста, в концовке матча некем было усилить игру!");
     else if (uBench.length === 1) weak.push("Короткая скамейка запасных (всего 1 игрок в резерве) — соперник переиграл за счет свежих замен.");
 
-
     $("strong-text").textContent = str.length ? str.join(" ") : "Команда держится только за счет индивидуального мастерства отдельных игроков.";
     $("weak-text").textContent = weak.length ? weak.join(" ") : "Явных слабых мест нет — ты собрал сбалансированную команду чемпионского уровня!";
 
-       const uPow = uMain.reduce((s, p) => s + p.effPower, 0) + uBench.reduce((s, p) => s + Math.round(p.power * 0.1), 0);
+       const uPow = uMain.reduce((s, p) => s + p.effPower, 0) + uBench.reduce((s, p) => s + Math.round(p.power * 0.05), 0);
     const bPow = bMain.reduce((s, p) => s + p.effPower, 0) + bBench.reduce((s, p) => s + Math.round(p.power * 0.1), 0);
     const diff = uPow - bPow;
     let uG = 1, bG = 1, verdict = "НИЧЬЯ 🤝";
