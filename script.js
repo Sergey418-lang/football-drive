@@ -219,7 +219,7 @@ function finishAuction() {
     $("weak-text").textContent = weak.length ? weak.join(" ") : "Явных слабых мест нет — ты собрал сбалансированную команду чемпионского уровня!";
 
        const uPow = uMain.reduce((s, p) => s + p.effPower, 0) + uBench.reduce((s, p) => s + Math.round(p.power * 0.05), 0);
-    const bPow = bMain.reduce((s, p) => s + p.effPower, 0) + bBench.reduce((s, p) => s + Math.round(p.power * 0.1), 0);
+    const bPow = bMain.reduce((s, p) => s + p.effPower, 0) + bBench.reduce((s, p) => s + Math.round(p.power * 0.05), 0);
     const diff = uPow - bPow;
     let uG = 1, bG = 1, verdict = "НИЧЬЯ 🤝";
     if (diff > 0) {
