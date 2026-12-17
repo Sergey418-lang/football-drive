@@ -64,7 +64,7 @@ function startLot() {
     if (!isUserTurnFirst && botMax >= startP) {
         thinking = true; updateBidDisplay(uCan, startP, "botFirst");
         setTimeout(() => {
-            bid = (startP + 5 <= botMax && Math.random() < 0.45) ? startP + 5 : (startP + 2 <= botMax && Math.random() < 0.5) ? startP + 2 : startP;
+              bid = (startP + 5 <= botMax && Math.random() < 0.45) ? startP + 5 : (startP + 2 <= botMax) ? startP + 2 : startP;
             leader = "bot"; thinking = false; updateBidDisplay(uCan, startP);
         }, 700);
     } else updateBidDisplay(uCan, startP);
@@ -96,14 +96,28 @@ $("btn-pass").onclick = () => {
 
 function makeBid(step) {
     if (thinking) return;
+    thinking = true;
     bid = leader === "none" ? (step === 5 ? bid + 3 : bid) : bid + step;
-    leader = "user"; thinking = true; updateBidDisplay();
+    leader = "user";
+    updateBidDisplay();
     setTimeout(() => {
-        if (bid + 5 <= botMax && Math.random() < 0.45) { bid += 5; leader = "bot"; thinking = false; updateBidDisplay(); }
-        else if (bid + 2 <= botMax) { bid += 2; leader = "bot"; thinking = false; updateBidDisplay(); }
-        else sell("user");
+        if (bid + 5 <= botMax && Math.random() < 0.45) {
+            bid += 5;
+            leader = "bot";
+            thinking = false;
+            updateBidDisplay();
+        } else if (bid + 2 <= botMax) {
+            bid += 2;
+            leader = "bot";
+            thinking = false;
+            updateBidDisplay();
+        } else {
+            thinking = false;
+            sell("user");
+        }
     }, 650);
 }
+
 
 function sell(winner) {
     const p = { ...lots[lotIdx], boughtFor: bid };
