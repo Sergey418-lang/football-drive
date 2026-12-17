@@ -79,8 +79,8 @@ function updateBidDisplay(uCan = true, startP = 4, mode = "") {
     else { el.textContent = "Лидирует: Ставка Бота! Перебьешь?"; el.style.color = "#e74c3c"; }
 
       const res = 0;
-    $("btn-bid-2").disabled = thinking || !uCan || (uMoney - (leader === "none" ? bid : bid + 2) < res);
-    $("btn-bid-5").disabled = thinking || !uCan || (uMoney - (leader === "none" ? bid + 3 : bid + 5) < res);
+    $("btn-bid-2").disabled = thinking || !uCan || (uMoney - (bid + 2) < res);
+    $("btn-bid-5").disabled = thinking || !uCan || (uMoney - (bid + 5) < res);1
     $("btn-pass").disabled = thinking;
 }
 
@@ -97,7 +97,7 @@ $("btn-pass").onclick = () => {
 function makeBid(step) {
     if (thinking) return;
     thinking = true;
-    bid = leader === "none" ? (step === 5 ? bid + 3 : bid) : bid + step;
+       bid += step;
     leader = "user";
     updateBidDisplay();
     setTimeout(() => {
