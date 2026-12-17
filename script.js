@@ -148,7 +148,7 @@ function fillEmptySlots(mainArr, benchArr) {
             mainArr.push({ ...sub, assignedPos: pos, effPower: Math.max(40, sub.power - getPositionPenalty(sub.pos, pos)), movedFromBench: true });
         }
     });
-    mainArr.forEach(p => { if (!p.assignedPos) { p.assignedPos = p.pos; p.effPower = p.power; } });
+      mainArr.forEach(p => { if (!p.movedFromBench) { p.assignedPos = p.pos; p.effPower = p.power; } });
 }
 
 function renderPitch() {
